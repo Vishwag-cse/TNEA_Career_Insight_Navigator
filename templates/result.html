@@ -1,0 +1,308 @@
+{% extends "base.html" %}
+
+{% block title %}
+Recommendation Results
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid py-5 px-5">
+
+    <div class="row">
+
+        <div class="col-lg-12">
+
+            <div class="card shadow-lg border-0 rounded-4">
+
+                <div class="card-body p-5">
+
+                    <h1 class="text-primary fw-bold mb-4">
+                        Your College Recommendations
+                    </h1>
+
+                    <hr>
+
+                    <div class="row text-center mb-5">
+
+                        <div class="col-md-3 mb-3">
+
+                            <div class="card h-100">
+
+                                <div class="card-body">
+
+                                    <h6>Your Cutoff</h6>
+
+                                    <h2>{{ cutoff }}</h2>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="col-md-3 mb-3">
+
+                            <div class="card h-100">
+
+                                <div class="card-body">
+
+                                    <h6>Community</h6>
+
+                                    <h2>{{ community }}</h2>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="col-md-3 mb-3">
+
+                            <div class="card h-100">
+
+                                <div class="card-body">
+
+                                    <h6>Branch</h6>
+
+                                    <h2>{{ branch }}</h2>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="col-md-3 mb-3">
+
+                            <div class="card h-100">
+
+                                <div class="card-body">
+
+                                    <h6>Year</h6>
+
+                                    <h2>{{ year }}</h2>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <hr>
+
+                    <h2 class="fw-bold mb-4">
+                        Recommended Colleges
+                    </h2>
+
+                    {% if recommendations %}
+
+                    <form action="/compare" method="GET">
+                        {% for college in recommendations %}
+
+<div class="card shadow-sm border-0 mb-4 rounded-4">
+
+    <div class="card-body">
+
+        <div class="d-flex justify-content-between align-items-start">
+
+            <div>
+
+                <h3 class="text-primary fw-bold">
+
+                    {{ college.college_name }}
+
+                </h3>
+
+                <p class="mb-1">
+                    <strong>Branch :</strong>
+                    {{ college.branch_name }}
+                </p>
+
+                <p class="mb-3">
+                    <strong>District :</strong>
+                    {{ college.district }}
+                </p>
+
+            </div>
+
+            <div class="text-end">
+
+                <h5>Probability</h5>
+
+                <span class="badge bg-success fs-6">
+
+                    {{ college.probability }}%
+
+                </span>
+
+            </div>
+
+        </div>
+
+        <hr>
+
+        <div class="row text-center">
+
+            <div class="col-md-4">
+
+                <strong>Recommendation</strong>
+
+                <br><br>
+
+                {% if college.recommendation_level == "Highly Likely" %}
+
+                    <span class="badge bg-success">
+
+                        {{ college.recommendation_level }}
+
+                    </span>
+
+                {% elif college.recommendation_level == "Competitive" %}
+                {% elif college.recommendation_level == "Borderline" %}
+
+    <span class="badge bg-info text-dark">
+
+        {{ college.recommendation_level }}
+
+    </span>
+
+                    <span class="badge bg-warning text-dark">
+
+                        {{ college.recommendation_level }}
+
+                    </span>
+
+                {% else %}
+
+                    <span class="badge bg-primary">
+
+                        {{ college.recommendation_level }}
+
+                    </span>
+
+                {% endif %}
+
+            </div>
+
+            <div class="col-md-4">
+
+                <strong>Ranking Score</strong>
+
+                <br><br>
+
+                {{ college.ranking_score }}
+
+            </div>
+
+            <div class="col-md-4">
+
+                <strong>Previous Cutoff</strong>
+
+                <br><br>
+
+                {{ college.cutoff }}
+
+            </div>
+
+        </div>
+
+        <hr>
+
+        <h5 class="text-primary">
+
+            AI Recommendation
+
+        </h5>
+
+        <ul>
+
+            {% for reason in college.ai_reason %}
+
+                <li>{{ reason }}</li>
+
+            {% endfor %}
+
+        </ul>
+        <div class="mt-3">
+
+    <div class="d-flex justify-content-between align-items-center">
+
+        <div class="form-check">
+
+            <input
+                class="form-check-input"
+                type="checkbox"
+                name="college"
+                value="{{ college.college_code }}">
+
+            <label class="form-check-label">
+                Compare
+            </label>
+
+        </div>
+
+        <a href="/college/{{ college.college_code }}" class="btn btn-primary">
+        View College Details
+        </a>
+
+    </div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+<div class="text-center mt-5">
+
+    <button
+        type="submit"
+        class="btn btn-success btn-lg">
+
+        ⚖ Compare Selected Colleges
+
+    </button>
+
+</div>
+
+</form>
+
+{% else %}
+
+<div class="alert alert-warning mt-4">
+
+    <h4>No Colleges Found</h4>
+
+    <p>
+
+        No colleges match your selected cutoff,
+        community, branch, district and year.
+
+    </p>
+
+    <a href="/planner"
+       class="btn btn-primary">
+
+        Try Again
+
+    </a>
+
+</div>
+
+{% endif %}
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

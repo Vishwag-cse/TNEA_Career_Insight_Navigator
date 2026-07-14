@@ -1,0 +1,113 @@
+/* ================================================
+   TNEA Smart College Advisor
+   Main Theme
+================================================ */
+
+:root{
+
+    --primary:#2563eb;
+    --secondary:#0f172a;
+    --accent:#06b6d4;
+
+    --success:#22c55e;
+    --warning:#f59e0b;
+    --danger:#ef4444;
+
+    --background:#f8fafc;
+    --card:#ffffff;
+
+    --text:#1e293b;
+
+}
+
+*{
+
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    background:var(--background);
+
+    color:var(--text);
+
+}
+
+a{
+
+    text-decoration:none;
+
+}
+
+html{
+
+    scroll-behavior:smooth;
+
+}
+/* ================================================
+   HERO SECTION
+================================================ */
+
+.hero-section{
+
+    min-height:100vh;
+
+    display:flex;
+
+    align-items:center;
+
+    background:
+    linear-gradient(
+        135deg,
+        #eff6ff,
+        #dbeafe,
+        #ffffff
+    );
+
+}
+
+.hero-card{
+
+    background:white;
+
+    border-radius:25px;
+
+    padding:40px;
+
+    transition:.3s;
+
+}
+
+.hero-card:hover{
+
+    transform:translateY(-8px);
+
+}
+/* ================================================
+   BUTTONS
+================================================ */
+
+.btn-primary{
+
+    background:#2563eb;
+
+    border:none;
+
+    border-radius:50px;
+
+    transition:.3s;
+
+}
+
+.btn-primary:hover{
+
+    transform:translateY(-3px);
+
+    background:#1d4ed8;
+
+}

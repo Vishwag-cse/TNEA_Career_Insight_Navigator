@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+
+{% block title %}
+Planner - TNEA Career Insight Navigator
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8">
+
+            <div class="card shadow p-4">
+
+                <h2 class="text-center mb-4">
+                    TNEA Career Insight Navigator
+                </h2>
+
+                <form action="/recommend" method="POST">
+
+                    <div class="mb-3">
+                        <label class="form-label">
+                            Cutoff Mark
+                        </label>
+
+                        <input
+                            type="number"
+                            step="0.01"
+                            class="form-control"
+                            name="cutoff"
+                            required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">
+                            Community
+                        </label>
+
+                        <select
+                            class="form-select"
+                            name="community"
+                            required>
+
+                            {% for community in communities %}
+                            <option value="{{ community }}">
+                                {{ community }}
+                            </option>
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Branch
+                        </label>
+
+                        <select
+                            class="form-select"
+                            name="branch"
+                            required>
+
+                            {% for branch in branches %}
+                            <option value="{{ branch['branch_code'] }}">
+                                {{ branch['branch_name'] }}
+                            </option>
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            District
+                        </label>
+
+                        <select
+                            class="form-select"
+                            name="district">
+
+                            <option value="">
+                                All Districts
+                            </option>
+
+                            {% for district in districts %}
+                            <option value="{{ district }}">
+                                {{ district }}
+                            </option>
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+                    <div class="mb-4">
+
+                        <label class="form-label">
+                            Cutoff Year
+                        </label>
+
+                        <select
+                            class="form-select"
+                            name="year">
+
+                            {% for year in years %}
+                            <option value="{{ year }}">
+                                {{ year }}
+                            </option>
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+                    <div class="d-grid">
+
+                        <button
+                            type="submit"
+                            class="btn btn-primary btn-lg">
+
+                            Get Recommendation
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

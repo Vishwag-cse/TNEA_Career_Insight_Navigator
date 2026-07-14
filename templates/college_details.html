@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>College Details</title>
+
+    <style>
+
+        body{
+            font-family: Arial, sans-serif;
+            background:#f5f5f5;
+            margin:0;
+            padding:30px;
+        }
+
+        .container{
+
+            max-width:900px;
+            margin:auto;
+            background:white;
+            padding:30px;
+            border-radius:10px;
+            box-shadow:0 0 10px rgba(0,0,0,.1);
+
+        }
+
+        h1{
+
+            color:#0d6efd;
+            margin-bottom:25px;
+
+        }
+
+        table{
+
+            width:100%;
+            border-collapse:collapse;
+
+        }
+
+        td{
+
+            padding:12px;
+            border-bottom:1px solid #ddd;
+
+        }
+
+        td:first-child{
+
+            font-weight:bold;
+            width:260px;
+
+        }
+
+        a{
+
+            color:#0d6efd;
+            text-decoration:none;
+
+        }
+
+        .back{
+
+            margin-top:25px;
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>{{ college["college_name"] }}</h1>
+
+<table>
+
+<tr>
+<td>College Code</td>
+<td>{{ college["college_code"] }}</td>
+</tr>
+
+<tr>
+<td>District</td>
+<td>{{ college["district"] }}</td>
+</tr>
+
+<tr>
+<td>College Type</td>
+<td>{{ college["college_type"] }}</td>
+</tr>
+
+<tr>
+<td>Taluk</td>
+<td>{{ college["taluk"] }}</td>
+</tr>
+
+<tr>
+<td>Address</td>
+<td>{{ college["address"] }}</td>
+</tr>
+
+<tr>
+<td>Pincode</td>
+<td>{{ college["pincode"] }}</td>
+</tr>
+
+<tr>
+<td>Phone</td>
+<td>{{ college["phone"] }}</td>
+</tr>
+
+<tr>
+<td>Email</td>
+<td>{{ college["email"] }}</td>
+</tr>
+
+<tr>
+<td>Website</td>
+<td>
+<a href="{{ college['website'] }}" target="_blank">
+{{ college["website"] }}
+</a>
+</td>
+</tr>
+
+<tr>
+<td>Autonomous</td>
+<td>{{ college["autonomous"] }}</td>
+</tr>
+
+<tr>
+<td>Boys Hostel</td>
+<td>{{ college["hostel_boys"] }}</td>
+</tr>
+
+<tr>
+<td>Girls Hostel</td>
+<td>{{ college["hostel_girls"] }}</td>
+</tr>
+
+<tr>
+<td>Transport</td>
+<td>{{ college["transport"] }}</td>
+</tr>
+
+</table>
+
+<div class="back">
+
+<a href="/planner">⬅ Back to Planner</a>
+
+</div>
+
+</div>
+
+</body>
+
+</html>
